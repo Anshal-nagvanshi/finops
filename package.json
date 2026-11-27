@@ -1,0 +1,12 @@
+{
+  "name": "finops-dashboard",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Unified Cloud Cost Optimization (FinOps) Dashboard",
+  "scripts": {
+    "dev": "node -e \"const { spawn } = require('child_process'); const opts = { stdio: 'inherit', shell: true }; spawn('npm', ['run', 'dev'], { ...opts, cwd: 'backend' }); spawn('npm', ['run', 'dev'], { ...opts, cwd: 'frontend' });\"",
+    "build": "npm --prefix frontend run build",
+    "start": "npm --prefix backend start"
+  }
+}
+

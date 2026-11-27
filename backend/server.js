@@ -1,5 +1,7 @@
 const express = require("express");
 const cors = require("cors");
+const path = require("path");
+const fs = require("fs");
 const initialResources = require("./mockData");
 
 const app = express();
@@ -190,6 +192,15 @@ app.post("/api/resources/reset", (req, res) => {
   realizedSavings = 0;
   res.json({ summary: computeAnalytics(resources), resources });
 });
+
+const frontendDist = path.join(__dirname, "..", "frontend", "dist");
+if (fs.existsSync(frontendDist)) {
+  app.use(express.static(frontendDist));
+  app.get("*", (req, res, next) => {
+    if (req.path.startsWith("/api")) return next();
+    res.sendFile(path.join(frontendDist, "index.html"));
+  });
+}
 
 app.listen(PORT, () => {
   console.log(`FinOps API server running on http://localhost:${PORT}`);
