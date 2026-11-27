@@ -4,6 +4,11 @@ const path = require("path");
 const fs = require("fs");
 const initialResources = require("./mockData");
 
+const rootEnvPath = path.join(__dirname, "..", ".env");
+if (fs.existsSync(rootEnvPath) && typeof process.loadEnvFile === "function") {
+  process.loadEnvFile(rootEnvPath);
+}
+
 const app = express();
 const PORT = process.env.PORT || 5000;
 
@@ -202,6 +207,10 @@ if (fs.existsSync(frontendDist)) {
   });
 }
 
-app.listen(PORT, () => {
-  console.log(`FinOps API server running on http://localhost:${PORT}`);
-});
+if (require.main === module) {
+  app.listen(PORT, () => {
+    console.log(`FinOps API server running on http://localhost:${PORT}`);
+  });
+}
+
+module.exports = app;
